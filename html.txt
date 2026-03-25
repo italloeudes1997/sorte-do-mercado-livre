@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorte do Mercado Livre - Eletrodomésticos com Preço de Sorte</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .countdown {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        /* Produtos Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .badge.frete {
+            background: #4ecdc4;
+            left: auto;
+            right: 15px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            color: #667eea;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #2d3436;
+            line-height: 1.3;
+            min-height: 50px;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .product-features li {
+            padding: 5px 0;
+            color: #636e72;
+            font-size: 0.95em;
+        }
+
+        .product-features li::before {
+            content: "✓ ";
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #b2bec3;
+            font-size: 1.1em;
+        }
+
+        .current-price {
+            font-size: 1.8em;
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .discount {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .btn-comprar {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,184,148,0.4);
+        }
+
+        .btn-comprar:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,184,148,0.6);
+        }
+
+        /* Seção de Vantagens */
+        .benefits {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .benefits h2 {
+            color: #2d3436;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .benefit-item {
+            padding: 20px;
+        }
+
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .benefit-title {
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5em;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8em;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animações */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .urgente {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">🍀 Sorte do Mercado Livre</div>
+            <div class="tagline">Eletrodomésticos com preço de sorte. Frete grátis e ofertas relâmpago todo dia!</div>
+            
+            <div class="highlight-box">
+                <p>⚡ Oferta termina em:</p>
+                <div class="countdown" id="countdown">04:59:59</div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Produtos selecionados com frete grátis e parcelamento</p>
+            </div>
+        </header>
+
+        <!-- Produtos -->
+        <div class="products-grid">
+            <!-- Produto 1: Lavadora Alta Pressão -->
+            <div class="product-card">
+                <span class="badge">TOP</span>
+                <span class="badge frete">FRETE GRÁTIS</span>
+                <div class="product-image">🚿</div>
+                <div class="product-info">
+                    <div class="product-category">Limpeza</div>
+                    <h3 class="product-title">Lavadora Alta Pressão 1200W + Aspirador Inox Água e Pó Worker</h3>
+                    <ul class="product-features">
+                        <li>Potência 1200W de pressão</li>
+                        <li>Aspirador inox resistente</li>
+                        <li>Ideal para carro e quintal</li>
+                    </ul>
+                    <div class="price-section">
+                        <span class="current-price">Ver Preço</span>
+                    </div>
+                    <a href="https://meli.la/2QLdhZA" class="btn-comprar" target="_blank">Ver Oferta no Mercado Livre →</a>
+                </div>
+            </div>
+
+            <!-- Produto 2: Ventilador Coluna 40cm -->
+            <div class="product-card">
+                <span class="badge">-20%</span>
+                <span class="badge frete">FRETE GRÁTIS</span>
+                <div class="product-image">🌀</div>
+                <div class="product-info">
+                    <div class="product-category">Climatização</div>
+                    <h3 class="product-title">Ventilador De Coluna 40cm Turbo 6 Pás Oscilante Bronze Ventisol</h3>
+                    <ul class="product-features">
+                        <li>6 pás para maior ventilação</li>
+                        <li>Design bronze elegante</li>
+                        <li>Oscilação automática</li>
+                    </ul>
+                    <div class="price-section">
+                        <span class="current-price">Ver Preço</span>
+                    </div>
+                    <a href="https://meli.la/2dYmiUV" class="btn-comprar" target="_blank">Ver Oferta no Mercado Livre →</a>
+                </div>
+            </div>
+
+            <!-- Produto 3: Ventilador Mesa Mondial -->
+            <div class="product-card">
+                <span class="badge">MAIS VENDIDO</span>
+                <div class="product-image">💨</div>
+                <div class="product-info">
+                    <div class="product-category">Climatização</div>
+                    <h3 class="product-title">Ventilador de Mesa 30cm Super Power Mondial 60W - VSP-30-W</h3>
+                    <ul class="product-features">
+                        <li>3 velocidades potentes</li>
+                        <li>60W de economia</li>
+                        <li>Compacto e silencioso</li>
+                    </ul>
+                    <div class="price-section">
+                        <span class="current-price">Ver Preço</span>
+                    </div>
+                    <a href="https://meli.la/2Uw9akn" class="btn-comprar" target="_blank">Ver Oferta no Mercado Livre →</a>
+                </div>
+            </div>
+
+            <!-- Produto 4: Micro-ondas Electrolux -->
+            <div class="product-card">
+                <span class="badge urgente">OFERTA</span>
+                <span class="badge frete">FRETE GRÁTIS</span>
+                <div class="product-image">📦</div>
+                <div class="product-info">
+                    <div class="product-category">Cozinha</div>
+                    <h3 class="product-title">Micro-ondas MTO30 20L Com Função Tira Odor e Descongelar Electrolux</h3>
+                    <ul class="product-features">
+                        <li>Função tira odor exclusiva</li>
+                        <li>Descongelar inteligente</li>
+                        <li>20L ideal para família</li>
+                    </ul>
+                    <div class="price-section">
+                        <span class="current-price">Ver Preço</span>
+                    </div>
+                    <a href="https://meli.la/2gJH296" class="btn-comprar" target="_blank">Ver Oferta no Mercado Livre →</a>
+                </div>
+            </div>
+
+            <!-- Produto 5: Mixer Power Inox Elgin -->
+            <div class="product-card">
+                <span class="badge">3 EM 1</span>
+                <div class="product-image">🥣</div>
+                <div class="product-info">
+                    <div class="product-category">Cozinha</div>
+                    <h3 class="product-title">Mixer Power Inox 3 Em 1 600w Elgin Lunar</h3>
+                    <ul class="product-features">
+                        <li>3 funções em 1 aparelho</li>
+                        <li>600W de potência</li>
+                        <li>Copo e hastes em inox</li>
+                    </ul>
+                    <div class="price-section">
+                        <span class="current-price">Ver Preço</span>
+                    </div>
+                    <a href="https://meli.la/22em6XM" class="btn-comprar" target="_blank">Ver Oferta no Mercado Livre →</a>
+                </div>
+            </div>
+
+            <!-- Produto 6: Air Fryer Mondial -->
+            <div class="product-card">
+                <span class="badge">-25%</span>
+                <span class="badge frete">FRETE GRÁTIS</span>
+                <div class="product-image">🍟</div>
+                <div class="product-info">
+                    <div class="product-category">Cozinha</div>
+                    <h3 class="product-title">Fritadeira Sem Óleo Air Fryer 4L Mondial 1500W AFN-40-BFT</h3>
+                    <ul class="product-features">
+                        <li>4 litros para família</li>
+                        <li>1500W rápido e eficiente</li>
+                        <li>Alimentos mais saudáveis</li>
+                    </ul>
+                    <div class="price-section">
+                        <span class="current-price">Ver Preço</span>
+                    </div>
+                    <a href="https://meli.la/2th9qU8" class="btn-comprar" target="_blank">Ver Oferta no Mercado Livre →</a>
+                </div>
+            </div>
+
+            <!-- Produto 7: Mixer Portátil Woosh -->
+            <div class="product-card">
+                <span class="badge">NOVO</span>
+                <div class="product-image">🔋</div>
+                <div class="product-info">
+                    <div class="product-category">Cozinha</div>
+                    <h3 class="product-title">Mixer Elétrico Portátil 2 em 1 Recarregável USB 3 Velocidades Woosh</h3>
+                    <ul class="product-features">
+                        <li>Sem fio, recarregável USB</li>
+                        <li>3 velocidades potentes</li>
+                        <li>Ideal para shakes e ovos</li>
+                    </ul>
+                    <div class="price-section">
+                        <span class="current-price">Ver Preço</span>
+                    </div>
+                    <a href="https://meli.la/1yQvKka" class="btn-comprar" target="_blank">Ver Oferta no Mercado Livre →</a>
+                </div>
+            </div>
+
+            <!-- Produto 8: Marmita Elétrica -->
+            <div class="product-card">
+                <span class="badge">BIVOLT</span>
+                <span class="badge frete">FRETE GRÁTIS</span>
+                <div class="product-image">🍱</div>
+                <div class="product-info">
+                    <div class="product-category">Portátil</div>
+                    <h3 class="product-title">Marmita Elétrica Térmica 1,5L Bivolt + Veicular 12/24V</h3>
+                    <ul class="product-features">
+                        <li>Funciona em casa e no carro</li>
+                        <li>1,5L com divisórias</li>
+                        <li>Aquece refeição em minutos</li>
+                    </ul>
+                    <div class="price-section">
+                        <span class="current-price">Ver Preço</span>
+                    </div>
+                    <a href="https://meli.la/2EjYUGc" class="btn-comprar" target="_blank">Ver Oferta no Mercado Livre →</a>
+                </div>
+            </div>
+
+            <!-- Produto 9: Liquidificador Philco -->
+            <div class="product-card">
+                <span class="badge urgente">12 VEL</span>
+                <div class="product-image">🥤</div>
+                <div class="product-info">
+                    <div class="product-category">Cozinha</div>
+                    <h3 class="product-title">Liquidificador PH900 12 Velocidades e Pulsar 1200W Vermelho Philco</h3>
+                    <ul class="product-features">
+                        <li>12 velocidades + pulsar</li>
+                        <li>Potência 1200W</li>
+                        <li>Design vermelho moderno</li>
+                    </ul>
+                    <div class="price-section">
+                        <span class="current-price">Ver Preço</span>
+                    </div>
+                    <a href="https://meli.la/2eQtFh9" class="btn-comprar" target="_blank">Ver Oferta no Mercado Livre →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefícios -->
+        <div class="benefits">
+            <h2>🛡️ Por que comprar pelo Sorte do Mercado Livre?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🚚</div>
+                    <div class="benefit-title">Frete Grátis</div>
+                    <p>Milhares de produtos com entrega gratuita</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚡</div>
+                    <div class="benefit-title">Entrega Rápida</div>
+                    <p>Receba em até 24h nas capitais</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔄</div>
+                    <div class="benefit-title">Devolução Fácil</div>
+                    <p>30 dias para devolver sem burocracia</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔒</div>
+                    <div class="benefit-title">Compra Segura</div>
+                    <p>Proteção total do Mercado Pago</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>🍀 Sorte do Mercado Livre - 2026</p>
+            <p>Eletrodomésticos selecionados com preços imperdíveis</p>
+            <div class="social-links">
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+                <a href="#">📘</a>
+                <a href="#">▶️</a>
+            </div>
+            <p style="font-size: 0.8em; margin-top: 20px;">
+                Este site contém links de afiliado. Comprando por aqui, você não paga nada a mais e ajuda a manter o projeto ❤️
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+            const diff = endOfDay - now;
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown').textContent = 
+                `${String(hours
